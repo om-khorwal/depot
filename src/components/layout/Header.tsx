@@ -101,14 +101,11 @@ export default function Header() {
             <a
               href="#top"
               aria-label={BUSINESS.name}
-              className="inline-flex items-center"
+              className="inline-flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 rounded-full border border-white"
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/images/depot-logo.svg"
-                alt={BUSINESS.name}
-                className="h-8 sm:h-10 w-auto brightness-0 invert"
-              />
+              <span className="font-display italic text-lg sm:text-xl text-white leading-none">
+                D
+              </span>
             </a>
           </div>
 
