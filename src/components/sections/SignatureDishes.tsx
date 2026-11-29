@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -17,6 +17,64 @@ const PLATE_GRADIENTS = [
 
 export default function SignatureDishes() {
   const sectionRef = useRef<HTMLDivElement>(null);
+  const cardInnerRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const prefersReducedMotionRef = useRef(false);
+  const [flipped, setFlipped] = useState<boolean[]>(() =>
+    SIGNATURE_DISHES.map(() => false)
+  );
+
+  useEffect(() => {
+    prefersReducedMotionRef.current = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+  }, []);
+
+  useEffect(() => {
+    flipped.forEach((isFlipped, i) => {
+      const el = cardInnerRefs.current[i];
+      if (!el) return;
+      if (prefersReducedMotionRef.current) {
+        gsap.set(el, { rotationY: isFlipped ? 180 : 0 });
+        return;
+      }
+      gsap.to(el, {
+        rotationY: isFlipped ? 180 : 0,
+        duration: 0.8,
+        ease: "power2.inOut",
+      });
+    });
+  }, [flipped]);
+
+  function setCardFlipped(i: number, value: boolean) {
+    setFlipped((prev) => {
+      if (prev[i] === value) return prev;
+      const next = [...prev];
+      next[i] = value;
+      return next;
+    });
+  }
+
+  function toggleCard(i: number) {
+    setFlipped((prev) => {
+      const next = [...prev];
+      next[i] = !next[i];
+      return next;
+    });
+  }
+
+  function handleCardClick(i: number) {
+    const isCoarsePointer =
+      typeof window !== "undefined" &&
+      window.matchMedia("(hover: none)").matches;
+    if (isCoarsePointer) toggleCard(i);
+  }
+
+  function handleCardKeyDown(e: React.KeyboardEvent, i: number) {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      toggleCard(i);
+    }
+  }
 
   useGSAP(
     () => {
@@ -53,30 +111,73 @@ export default function SignatureDishes() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {SIGNATURE_DISHES.map((dish, i) => (
-            <div key={dish.title} className="dish-card group">
+            <div
+              key={dish.title}
+              className="dish-card group"
+              style={{ perspective: "1200px" }}
+            >
               <div
-                className={`relative w-full aspect-[4/5] rounded-sm overflow-hidden ${PLATE_GRADIENTS[i % PLATE_GRADIENTS.length]}`}
+                ref={(el) => {
+                  cardInnerRefs.current[i] = el;
+                }}
+                role="button"
+                tabIndex={0}
+                aria-pressed={flipped[i]}
+                aria-label={`${dish.title} — flip card for more details`}
+                className="relative w-full outline-none focus-visible:ring-1 focus-visible:ring-gold-soft rounded-sm"
+                style={{ transformStyle: "preserve-3d" }}
+                onMouseEnter={() => setCardFlipped(i, true)}
+                onMouseLeave={() => setCardFlipped(i, false)}
+                onClick={() => handleCardClick(i)}
+                onKeyDown={(e) => handleCardKeyDown(e, i)}
               >
-                {dish.image ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={dish.image}
-                    alt={dish.title}
-                    className="absolute inset-0 w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity"
-                  />
-                ) : (
-                  <div className="absolute inset-0 flex items-center justify-center opacity-20 group-hover:opacity-35 transition-opacity">
-                    <div className="w-20 h-20 rounded-full border border-gold-soft" />
+                {/* Front */}
+                <div style={{ backfaceVisibility: "hidden" }}>
+                  <div
+                    className={`relative w-full aspect-[4/5] rounded-sm overflow-hidden ${PLATE_GRADIENTS[i % PLATE_GRADIENTS.length]}`}
+                  >
+                    {dish.image ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={dish.image}
+                        alt={dish.title}
+                        className="absolute inset-0 w-full h-full object-cover opacity-90"
+                      />
+                    ) : (
+                      <div className="absolute inset-0 flex items-center justify-center opacity-20">
+                        <div className="w-20 h-20 rounded-full border border-gold-soft" />
+                      </div>
+                    )}
+                    <div className="absolute inset-0 border border-cream-soft" />
                   </div>
-                )}
-                <div className="absolute inset-0 border border-gold/20" />
+                  <h3 className="font-display italic text-xl text-cream mt-5 mb-2">
+                    {dish.title}
+                  </h3>
+                  <p className="text-sm text-cream/60 leading-relaxed">
+                    {dish.note}
+                  </p>
+                </div>
+
+                {/* Back */}
+                <div
+                  className="absolute inset-0 rounded-sm px-6 py-8 flex flex-col justify-center bg-[#19161b] border border-cream-soft"
+                  style={{
+                    backfaceVisibility: "hidden",
+                    transform: "rotateY(180deg)",
+                  }}
+                >
+                  <p className="text-[10px] uppercase tracking-[0.3em] text-gold-soft mb-5">
+                    The Depot Experience
+                  </p>
+                  <h3 className="font-display italic text-2xl sm:text-3xl text-cream leading-snug mb-4">
+                    {dish.title}
+                  </h3>
+                  <p className="text-sm text-cream/70 leading-relaxed mb-6">
+                    {dish.backDescription}
+                  </p>
+                  <div className="w-10 h-px bg-gold" />
+                </div>
               </div>
-              <h3 className="font-display italic text-xl text-cream mt-5 mb-2">
-                {dish.title}
-              </h3>
-              <p className="text-sm text-cream/60 leading-relaxed">
-                {dish.note}
-              </p>
             </div>
           ))}
         </div>

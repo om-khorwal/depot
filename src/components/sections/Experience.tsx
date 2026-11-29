@@ -85,7 +85,7 @@ export default function Experience() {
       <div className="relative w-full h-[50vh] lg:h-full order-1 lg:order-2">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/images/depot-eatery-3.jpg"
+          src="/images/depot-experience-dining.jpg"
           alt="Guests sharing food and drinks together at Depot Eatery"
           className="absolute inset-0 w-full h-full object-cover"
         />

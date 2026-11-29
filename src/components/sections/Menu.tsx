@@ -63,7 +63,7 @@ export default function Menu() {
               aria-pressed={activeId === category.id}
               className={`rounded-full px-5 py-2 text-xs uppercase tracking-[0.15em] transition-colors border ${
                 activeId === category.id
-                  ? "bg-burgundy text-cream border-burgundy"
+                  ? "bg-charcoal text-cream border-charcoal"
                   : "border-charcoal/20 text-charcoal/70 hover:border-burgundy/50 hover:text-burgundy"
               }`}
             >

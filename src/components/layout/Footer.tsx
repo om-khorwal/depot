@@ -69,7 +69,7 @@ export default function Footer() {
   return (
     <footer
       ref={sectionRef}
-      className="w-full bg-burgundy text-cream pt-20 pb-10"
+      className="w-full bg-charcoal text-cream pt-20 pb-10"
     >
       <div className="mx-auto w-[88%] sm:w-[80%]">
         <div className="flex flex-col lg:flex-row gap-12 lg:gap-10">

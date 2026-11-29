@@ -164,6 +164,7 @@ export type SignatureDish = {
   title: string;
   note: string;
   image?: string;
+  backDescription: string;
 };
 
 // Real Depot menu items. "Skirt Steak" and "Shared Plates" use real Depot
@@ -174,21 +175,29 @@ export const SIGNATURE_DISHES: SignatureDish[] = [
     title: "Skirt Steak",
     note: "Tobacco onions, iceberg wedge, ranch dressing.",
     image: "/images/depot-18.jpg",
+    backDescription:
+      "Fire-grilled steak, bold flavours, and the perfect balance of richness and freshness. A dish made to be enjoyed.",
   },
   {
     title: "Shared Plates",
     note: "Built for the middle of the table, not the edge of it.",
     image: "/images/depot-59.jpg",
+    backDescription:
+      "Good food tastes even better together. Gather around, share something delicious, and enjoy every moment.",
   },
   {
     title: "Freshly Shucked Oysters",
     note: "Nine varieties from around New Zealand, served simply.",
     image: "/images/pexels-oysters.jpg",
+    backDescription:
+      "A taste of New Zealand's coastline. Freshly opened oysters, served simply to let their natural flavours shine.",
   },
   {
     title: "Fergus' Bone Marrow",
     note: "Wood roasted, with parsley and shallot salad.",
     image: "/images/pexels-bone-marrow.jpg",
+    backDescription:
+      "Rich, wood-roasted bone marrow complemented by a fresh parsley and shallot salad. Simple, indulgent, and full of character.",
   },
 ];
 
