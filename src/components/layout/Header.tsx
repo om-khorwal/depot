@@ -134,14 +134,14 @@ export default function Header() {
         role="dialog"
         aria-modal="true"
         aria-label="Site navigation"
-        className="fixed inset-0 z-50 bg-burgundy text-cream flex-col items-center justify-center hidden"
+        className="fixed inset-0 z-50 bg-cream-soft text-charcoal flex-col items-center justify-center hidden"
         style={{ clipPath: "inset(0 0 100% 0)" }}
       >
         <button
           type="button"
           onClick={() => setOpen(false)}
           aria-label="Close menu"
-          className="absolute top-6 right-5 sm:top-8 sm:right-8 hover:text-gold-soft transition-colors"
+          className="absolute top-6 right-5 sm:top-8 sm:right-8 hover:text-burgundy transition-colors"
         >
           <X className="w-7 h-7" strokeWidth={1.5} />
         </button>
@@ -155,7 +155,7 @@ export default function Header() {
               key={link.href}
               href={link.href}
               onClick={() => setOpen(false)}
-              className="font-display italic text-2xl sm:text-4xl hover:text-gold-soft transition-colors"
+              className="font-display italic text-2xl sm:text-4xl hover:text-burgundy transition-colors"
             >
               {link.label}
             </a>
